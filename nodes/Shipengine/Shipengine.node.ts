@@ -19,32 +19,32 @@ import { warehousesDescription } from './resources/warehouses';
 import { webhooksDescription } from './resources/webhooks';
 
 export class Shipengine implements INodeType {
-	description: INodeTypeDescription = {
-		displayName: 'Shipengine',
-		name: 'N8nDevShipengine',
-		icon: { light: 'file:./shipengine.svg', dark: 'file:./shipengine.dark.svg' },
-		group: ['input'],
-		version: 1,
-		subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
-		description: 'ShipEngine\'s easy-to-use REST API lets you manage all of your shipping needs without worrying about the complexities of different carrier APIs and protocols. We handle all the heavy lifting so you ..',
-		defaults: { name: 'Shipengine' },
-		usableAsTool: true,
-		inputs: [NodeConnectionTypes.Main],
-		outputs: [NodeConnectionTypes.Main],
-		credentials: [
-			{
-				name: 'N8nDevShipengineApi',
-				required: true,
-			},
-		],
-		requestDefaults: {
-			baseURL: '={{\$credentials.url}}',
-			headers: {
-				Accept: 'application/json',
-				'Content-Type': 'application/json',
-			},
-		},
-		properties: [
+        description: INodeTypeDescription = {
+                displayName: 'Shipengine',
+                name: 'N8nDevShipengine',
+                icon: { light: 'file:./shipengine.svg', dark: 'file:./shipengine.dark.svg' },
+                group: ['input'],
+                version: 1,
+                subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
+                description: 'ShipEngine REST API manages shipping needs, abstracting carrier API complexities.',
+                defaults: { name: 'Shipengine' },
+                usableAsTool: true,
+                inputs: [NodeConnectionTypes.Main],
+                outputs: [NodeConnectionTypes.Main],
+                credentials: [
+                        {
+                                name: 'N8nDevShipengineApi',
+                                required: true,
+                        },
+                ],
+                requestDefaults: {
+                        baseURL: '={{\$credentials.url}}',
+                        headers: {
+                                Accept: 'application/json',
+                                'Content-Type': 'application/json',
+                        },
+                },
+                properties: [
 		{
 			"displayName": "Resource",
 			"name": "resource",
@@ -162,6 +162,6 @@ export class Shipengine implements INodeType {
 		...trackingDescription,
 		...warehousesDescription,
 		...webhooksDescription
-		],
-	};
+                ],
+        };
 }
